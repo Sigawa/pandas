@@ -1,0 +1,68 @@
+# Import necessary libraries for assignment
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.datasets import load_iris
+
+# Task 1: Load and Explore the Dataset
+def load_dataset():
+    iris = load_iris()
+    df = pd.DataFrame(data=iris.data, columns=iris.feature_names)
+    df['species'] = iris.target
+    species_map = {0: 'setosa', 1: 'versicolor', 2: 'virginica'}
+    df['species'] = df['species'].map(species_map)
+    return df
+
+df = load_dataset()
+print("First few rows of the dataset:")
+print(df.head())
+
+# Check data types and missing values
+print("\nData types and missing values:")
+print(df.info())
+print(df.isnull().sum())
+
+# No missing values in this dataset, so no need to clean
+
+# Task 2: Basic Data Analysis
+print("\nBasic statistics of numerical columns:")
+print(df.describe())
+
+# Group by species and compute mean of sepal length
+print("\nMean sepal length by species:")
+print(df.groupby('species')['sepal length (cm)'].mean())
+
+# Task 3: Data Visualization
+# creating a Line chart 
+plt.figure(figsize=(8, 6))
+sns.lineplot(data=df, x="sepal length (cm)", hue="species")
+plt.title("Sepal Length Distribution by Species")
+plt.show()
+
+# Bar chart
+plt.figure(figsize=(8, 6))
+sns.barplot(data=df, x="species", y="sepal length (cm)")
+plt.title("Average Sepal Length by Species")
+plt.show()
+
+# creating a Histogram
+plt.figure(figsize=(8, 6))
+sns.histplot(data=df, x="sepal length (cm)", kde=True)
+plt.title("Sepal Length Distribution")
+plt.show()
+
+# creating a Scatter plot
+plt.figure(figsize=(8, 6))
+sns.scatterplot(data=df, x="sepal length (cm)", y="petal length (cm)", hue="species")
+plt.title("Sepal Length vs Petal Length")
+plt.show()
+
+#to handle errors
+try:
+    df = pd.read_csv('your_dataset.csv')
+except FileNotFoundError:
+    print("File not found. Please check the file path.")
+except pd.errors.EmptyDataError:
+    print("Dataset is empty. Please check the file contents.")
+except pd.errors.ParserError:
+    print("Error parsing the dataset. Please check the file format.")
